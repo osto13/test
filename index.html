@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИгрушкаМир — Магазин детских игрушек</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="logo">
+      <span class="logo__icon">🧸</span>
+      <span class="logo__text">ИгрушкаМир</span>
+    </a>
+
+    <nav class="nav">
+      <a href="#categories" class="nav__link">Категории</a>
+      <a href="#products" class="nav__link">Товары</a>
+      <a href="#about" class="nav__link">О нас</a>
+      <a href="#contacts" class="nav__link">Контакты</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="btn-icon" id="searchBtn" title="Поиск">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="btn-icon cart-btn" id="cartBtn" title="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="btn btn--primary" id="headerCatalogBtn">Каталог</button>
+    </div>
+
+    <button class="burger" id="burgerBtn" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#categories">Категории</a>
+    <a href="#products">Товары</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+  </div>
+
+  <!-- Search bar -->
+  <div class="search-bar" id="searchBar">
+    <div class="container">
+      <input type="text" class="search-bar__input" id="searchInput" placeholder="Найти игрушку..." />
+      <button class="search-bar__close" id="searchClose">✕</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge">🎉 Новая коллекция 2026</span>
+      <h1 class="hero__title">Игрушки,<br>которые<br><span>дарят радость!</span></h1>
+      <p class="hero__desc">Более 500 товаров для детей от 0 до 14 лет. Безопасные, яркие, развивающие игрушки от лучших производителей.</p>
+      <div class="hero__btns">
+        <a href="#products" class="btn btn--primary btn--lg">Смотреть каталог</a>
+        <a href="#about" class="btn btn--outline btn--lg">Узнать больше</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><strong>500+</strong><span>товаров</span></div>
+        <div class="stat"><strong>10К+</strong><span>клиентов</span></div>
+        <div class="stat"><strong>4.9 ★</strong><span>рейтинг</span></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="toy-showcase">
+        <div class="toy-card toy-card--big">🧸</div>
+        <div class="toy-card toy-card--med toy-card--float1">🚂</div>
+        <div class="toy-card toy-card--sm toy-card--float2">🎨</div>
+        <div class="toy-card toy-card--med toy-card--float3">🎮</div>
+        <div class="toy-card toy-card--sm toy-card--float4">🪆</div>
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BANNER ===== -->
+<div class="promo-banner">
+  <div class="container promo-banner__inner">
+    <div class="promo-item">🚚 <strong>Бесплатная доставка</strong> от 2000 ₽</div>
+    <div class="promo-item">🎁 <strong>Подарочная упаковка</strong> бесплатно</div>
+    <div class="promo-item">🔄 <strong>Возврат 30 дней</strong> без вопросов</div>
+    <div class="promo-item">🛡️ <strong>Гарантия качества</strong> на все товары</div>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Категории игрушек</h2>
+      <p class="section__subtitle">Найдите идеальную игрушку для вашего ребёнка</p>
+    </div>
+    <div class="categories-grid">
+      <button class="category-card category-card--active" data-filter="all">
+        <span class="category-card__emoji">🎯</span>
+        <span class="category-card__name">Все товары</span>
+      </button>
+      <button class="category-card" data-filter="soft">
+        <span class="category-card__emoji">🧸</span>
+        <span class="category-card__name">Мягкие игрушки</span>
+      </button>
+      <button class="category-card" data-filter="edu">
+        <span class="category-card__emoji">🧩</span>
+        <span class="category-card__name">Развивающие</span>
+      </button>
+      <button class="category-card" data-filter="cars">
+        <span class="category-card__emoji">🚗</span>
+        <span class="category-card__name">Машинки</span>
+      </button>
+      <button class="category-card" data-filter="dolls">
+        <span class="category-card__emoji">👧</span>
+        <span class="category-card__name">Куклы</span>
+      </button>
+      <button class="category-card" data-filter="creative">
+        <span class="category-card__emoji">🎨</span>
+        <span class="category-card__name">Творчество</span>
+      </button>
+      <button class="category-card" data-filter="outdoor">
+        <span class="category-card__emoji">⚽</span>
+        <span class="category-card__name">На улице</span>
+      </button>
+      <button class="category-card" data-filter="board">
+        <span class="category-card__emoji">🎲</span>
+        <span class="category-card__name">Настольные</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section section--gray" id="products">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Наши товары</h2>
+      <div class="products-controls">
+        <select class="sort-select" id="sortSelect">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена: по возрастанию</option>
+          <option value="price-desc">Цена: по убыванию</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="no-results" id="noResults" style="display:none;">
+      <span>🔍</span>
+      <p>Товары не найдены. Попробуйте другой поиск или фильтр.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about__content">
+        <span class="section__badge">О нас</span>
+        <h2 class="section__title">Мы делаем детство<br><span>счастливым</span></h2>
+        <p>Магазин «ИгрушкаМир» работает с 2015 года. Мы тщательно отбираем каждый товар, проверяем сертификаты безопасности и сотрудничаем только с проверенными производителями.</p>
+        <p>Наша миссия — дарить радость детям и спокойствие родителям. Каждая игрушка в нашем магазине проходит контроль качества.</p>
+        <ul class="about__list">
+          <li>✅ Все игрушки сертифицированы (ГОСТ, CE)</li>
+          <li>✅ Безопасные материалы без токсинов</li>
+          <li>✅ Возрастная маркировка на каждом товаре</li>
+          <li>✅ Педагогическая ценность</li>
+        </ul>
+        <a href="#contacts" class="btn btn--primary">Связаться с нами</a>
+      </div>
+      <div class="about__visual">
+        <div class="about-card">
+          <div class="about-card__icon">🏆</div>
+          <h3>10 лет</h3>
+          <p>на рынке детских товаров</p>
+        </div>
+        <div class="about-card about-card--accent">
+          <div class="about-card__icon">👨‍👩‍👧‍👦</div>
+          <h3>10 000+</h3>
+          <p>довольных семей</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card__icon">🌟</div>
+          <h3>500+</h3>
+          <p>видов игрушек</p>
+        </div>
+        <div class="about-card about-card--accent">
+          <div class="about-card__icon">🚚</div>
+          <h3>1-2 дня</h3>
+          <p>срок доставки</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Отзывы покупателей</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-card__stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-card__text">«Заказывала конструктор сыну на день рождения. Доставили быстро, упакован отлично. Качество выше всяких похвал! Будем заказывать ещё.»</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar">М</div>
+          <div>
+            <strong>Мария К.</strong>
+            <span>Мама двух сыновей</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card__stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-card__text">«Дочка в восторге от куклы! Мягкая, красивая, безопасная. Проверяла сертификаты — всё в порядке. Отличный магазин, рекомендую!»</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar">А</div>
+          <div>
+            <strong>Анна В.</strong>
+            <span>Мама дочки 5 лет</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card__stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-card__text">«Покупаю здесь уже 3 года. Огромный выбор, адекватные цены, быстрая доставка. Менеджеры всегда помогут с выбором. Советую!»</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar">Д</div>
+          <div>
+            <strong>Дмитрий С.</strong>
+            <span>Папа троих детей</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="section" id="contacts">
+  <div class="container">
+    <div class="contacts-grid">
+      <div class="contacts__info">
+        <span class="section__badge">Контакты</span>
+        <h2 class="section__title">Свяжитесь<br>с нами</h2>
+        <div class="contact-item">
+          <div class="contact-item__icon">📞</div>
+          <div>
+            <strong>Телефон</strong>
+            <a href="tel:+78001234567">8 (800) 123-45-67</a>
+            <small>Бесплатно, пн–вс 9:00–21:00</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon">📧</div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:info@igrushkamir.ru">info@igrushkamir.ru</a>
+            <small>Ответим в течение часа</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon">📍</div>
+          <div>
+            <strong>Адрес</strong>
+            <span>г. Москва, ул. Детская, 42</span>
+            <small>Шоурум: пн–сб 10:00–19:00</small>
+          </div>
+        </div>
+      </div>
+      <div class="contacts__form">
+        <form class="form" id="contactForm">
+          <h3 class="form__title">Напишите нам</h3>
+          <div class="form__group">
+            <label>Ваше имя</label>
+            <input type="text" class="form__input" placeholder="Иван Иванов" required />
+          </div>
+          <div class="form__group">
+            <label>Email</label>
+            <input type="email" class="form__input" placeholder="ivan@example.com" required />
+          </div>
+          <div class="form__group">
+            <label>Сообщение</label>
+            <textarea class="form__input form__textarea" placeholder="Ваш вопрос..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#" class="logo">
+        <span class="logo__icon">🧸</span>
+        <span class="logo__text">ИгрушкаМир</span>
+      </a>
+      <p>Радость для ваших детей — наша главная цель.</p>
+    </div>
+    <div class="footer__links">
+      <h4>Каталог</h4>
+      <a href="#categories">Мягкие игрушки</a>
+      <a href="#categories">Развивающие</a>
+      <a href="#categories">Машинки</a>
+      <a href="#categories">Куклы</a>
+    </div>
+    <div class="footer__links">
+      <h4>Покупателям</h4>
+      <a href="#">Доставка и оплата</a>
+      <a href="#">Возврат товара</a>
+      <a href="#">Гарантия</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer__links">
+      <h4>Компания</h4>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#">Сертификаты</a>
+      <a href="#">Вакансии</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <p>© 2026 ИгрушкаМир. Все права защищены.</p>
+      <p>Игрушки для детей от 0 до 14 лет</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer__header">
+    <h3>Корзина</h3>
+    <button class="cart-drawer__close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-drawer__body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <span>🛒</span>
+      <p>Корзина пуста</p>
+      <small>Добавьте товары из каталога</small>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-drawer__footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>Итого:</span>
+      <strong id="cartTotal">0 ₽</strong>
+    </div>
+    <button class="btn btn--primary btn--full" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</aside>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
